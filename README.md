@@ -1,22 +1,19 @@
-UNIVERSO V0.2 — Future Archive / White Edition
+# UNIVERSO V0.3 — Beta privada / White Edition
 
-TESTE LOCAL
-Abra Universo_V02.html (arquivo avulso, com imagens incorporadas) no Chrome.
-A versão do pacote também funciona extraindo todos os arquivos e abrindo index.html.
-Clique em Acessar plataforma. Os dados ficam no IndexedDB do navegador.
-Use Configurações > Exportar backup JSON na V0.1 antes de migrar.
-Na V0.2 use Importar backup JSON. Não há sincronização entre origens.
+Atualização estática para o repositório `universo` já conectado à Vercel.
 
-PUBLICAÇÃO (DEMONSTRAÇÃO ESTÁTICA)
-1. Extraia este ZIP. Crie um repositório GitHub privado, por exemplo universo.
-2. Envie index.html, assets/ e este README.md para a raiz do repositório.
-3. Na Vercel, importe o repositório, escolha Framework Preset Other; sem build, sem instalação de dependências e raiz como diretório de saída (ou padrão para HTML estático).
-4. Deploy e verifique a página inicial e o botão Acessar plataforma.
+## Publicação
+1. Faça backup da V0.2 (Configurações > Exportar backup JSON), caso tenha dados locais.
+2. Extraia o ZIP e envie todos os arquivos extraídos à raiz do repositório existente, substituindo os anteriores. Não envie o ZIP.
+3. Commit: UNIVERSO V0.3 - Private beta. A Vercel deve publicar automaticamente; confira Deployments.
+4. Supabase: mantenha os cadastros públicos desativados e acesso anônimo desativado. O provedor Email deve estar habilitado. Use Authentication > Users > Add user > Create new user para criar uma conta de teste com e-mail próprio e senha forte; confirme manualmente o e-mail apenas para sua conta de teste, se essa opção aparecer.
+5. Site URL e Redirect URL: https://universo-topaz.vercel.app/ (já configurados na etapa anterior).
+6. Acesse o endereço publicado e entre com a conta criada. Crie um universo fictício; confira a tabela universes no Supabase e recarregue a página. Repita com uma segunda conta e confirme que nenhum registro da primeira aparece. Teste também as permissões RLS no servidor com usuários autenticados e anônimos antes de uso comercial.
 
-LIMITES
-Sem login real, servidor, Supabase, pagamentos, integração de IA ou envio automático.
-O estúdio monta contexto textual manual, não gera prompts via IA.
-O acesso ao protótipo não é autenticação. Não publique dados de clientes nem use como produto comercial antes de implementar segurança, autorização, políticas de armazenamento e termos.
-A Vercel Hobby é para uso pessoal não comercial; confirme o plano adequado antes de uso comercial.
-Confirme as licenças das duas imagens enviadas antes da divulgação comercial.
-Próxima etapa: autenticação, banco e armazenamento isolados por usuário, depois motor de IA.
+## Escopo
+Login por e-mail/senha, logout, recuperação de senha (depende de configuração e disponibilidade de envio de e-mails do Supabase), cadastros textuais de universos, personagens, locações, figurinos, vozes, direção de arte, temporadas, episódios e regras. Compilação manual de contexto; sem IA integrada. O banco relacional das etapas 05 e 07 deve estar criado. Usa Supabase JS v2 via CDN, a chave pública do projeto e as políticas RLS existentes. Não contém chaves administrativas.
+
+Arquivos de mídia, migração/importação do protótipo local, histórico de atividade persistente, automação, assinaturas, paginação para grandes bases e publicação aberta ainda não implementados. A V0.2 e seus registros locais não são apagados nem migrados. O JSON exportado da V0.3 inclui os registros carregados, não é backup integral do banco ou arquivos. O serviço de e-mail padrão do Supabase tem restrições; SMTP próprio pode ser necessário antes de liberar recuperação para clientes.
+
+## Validação
+Sintaxe JavaScript verificada com Node. Teste da interface em Chromium, com backend simulado, incluindo login, criação de universo, personagem, temporada e episódio, compilação de contexto, logout e segunda conta. Não houve teste de autenticação, envio de e-mail, RLS ou gravação contra o servidor real. Faça os testes acima antes de usar informações reais.
