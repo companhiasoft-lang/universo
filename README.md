@@ -1,19 +1,22 @@
-# UNIVERSO V0.3 — Beta privada / White Edition
+# UNIVERSO V0.4 — Visual & Audio Memory / Private Beta
 
-Atualização estática para o repositório `universo` já conectado à Vercel.
+Atualização do repositório existente `universo`, conectado à Vercel. Mantém a interface White Edition, autenticação e cadastros da V0.3. Não exige recriar o banco ou o projeto.
 
-## Publicação
-1. Faça backup da V0.2 (Configurações > Exportar backup JSON), caso tenha dados locais.
-2. Extraia o ZIP e envie todos os arquivos extraídos à raiz do repositório existente, substituindo os anteriores. Não envie o ZIP.
-3. Commit: UNIVERSO V0.3 - Private beta. A Vercel deve publicar automaticamente; confira Deployments.
-4. Supabase: mantenha os cadastros públicos desativados e acesso anônimo desativado. O provedor Email deve estar habilitado. Use Authentication > Users > Add user > Create new user para criar uma conta de teste com e-mail próprio e senha forte; confirme manualmente o e-mail apenas para sua conta de teste, se essa opção aparecer.
-5. Site URL e Redirect URL: https://universo-topaz.vercel.app/ (já configurados na etapa anterior).
-6. Acesse o endereço publicado e entre com a conta criada. Crie um universo fictício; confira a tabela universes no Supabase e recarregue a página. Repita com uma segunda conta e confirme que nenhum registro da primeira aparece. Teste também as permissões RLS no servidor com usuários autenticados e anônimos antes de uso comercial.
+## Instalação
+1. Exporte os dados atuais em Configurações > Exportar dados JSON (não é backup completo de arquivos nem do servidor).
+2. No Supabase, mantenha o bucket `universo-assets` privado e a política `universo_assets_owner_access` da etapa 12.2 ativa. As 12 tabelas, incluindo `assets`, devem estar disponíveis, com RLS. Não habilite cadastros públicos nesta fase.
+3. Extraia o ZIP. Envie os arquivos à raiz do repositório existente, preservando a pasta `assets` com as imagens do site. Substitua index.html, app.js, cloud.js e README.md; adicione media.js. Não envie o ZIP. Commit: UNIVERSO V0.4 - Visual and Audio Memory.
+4. Confira o deploy na Vercel, acesse https://universo-topaz.vercel.app/ e pressione Ctrl+F5. Entre com a conta já cadastrada. Feche abas antigas da V0.3, especialmente antes de excluir registros.
 
-## Escopo
-Login por e-mail/senha, logout, recuperação de senha (depende de configuração e disponibilidade de envio de e-mails do Supabase), cadastros textuais de universos, personagens, locações, figurinos, vozes, direção de arte, temporadas, episódios e regras. Compilação manual de contexto; sem IA integrada. O banco relacional das etapas 05 e 07 deve estar criado. Usa Supabase JS v2 via CDN, a chave pública do projeto e as políticas RLS existentes. Não contém chaves administrativas.
+## Upload e teste
+Abra um universo, depois Personagens > Novo registro (ou Abrir um personagem existente). Salve a ficha. Em Referências e arquivos > Adicionar arquivo, selecione a categoria e um arquivo. A galeria registra o arquivo na tabela `assets` e o conteúdo no bucket privado, com caminho usuário/universo/categoria/registro/UUID.ext. A capa e a referência principal precisam ser removidas explicitamente antes de substituir. Outros slots aceitam várias referências, uma por envio. A galeria geral Arquivos também permite baixar e remover.
 
-Arquivos de mídia, migração/importação do protótipo local, histórico de atividade persistente, automação, assinaturas, paginação para grandes bases e publicação aberta ainda não implementados. A V0.2 e seus registros locais não são apagados nem migrados. O JSON exportado da V0.3 inclui os registros carregados, não é backup integral do banco ou arquivos. O serviço de e-mail padrão do Supabase tem restrições; SMTP próprio pode ser necessário antes de liberar recuperação para clientes.
+São aceitos formatos comuns de imagem, áudio e vídeo, até 50 MB por arquivo (sujeito aos limites do projeto). A lista de MIME do frontend está em media.js; restrições no servidor devem ser configuradas no bucket antes de liberar para clientes. Não são aceitos HTML ou SVG pelo formulário. O envio padrão de arquivos grandes pode falhar em conexões instáveis; upload retomável ainda não foi implementado. A reprodução depende do codec suportado pelo navegador. Prévia usa URL assinada por 10 minutos; use Atualizar prévias ou recarregue a página. Quem obtiver a URL poderá usá-la até expirar. Download usa a sessão autenticada.
+
+Teste com arquivos fictícios: imagem PNG/JPG e áudio MP3/WAV. Confira a galeria, atualize a página, teste download e remoção. No Supabase, confira a tabela `assets` e o bucket. Crie uma segunda conta de teste; confirme que não vê o universo nem os arquivos da primeira e teste tentativas diretas de leitura/escrita entre contas e sem autenticação no servidor. Não exponha tokens ou senhas. Não libere clientes até esses testes passarem.
+
+## Limitações e segurança
+A V0.4 preserva o banco existente e não migra dados locais da V0.2. O aplicativo bloqueia exclusão de registros com referências cadastradas até que os arquivos sejam removidos. Storage e PostgreSQL são operações separadas: em falhas de rede, abas antigas, exclusão direta pelo painel ou concorrência ainda podem surgir arquivos órfãos; limpeza/reconciliação no servidor e controles adicionais serão necessários antes de comercialização. Não exclua registros diretamente no banco que ainda tenham arquivos. Não compartilhe URLs assinadas. JSON não exporta URLs temporárias nem os binários. Não há IA integrada nem automação. O carregamento não tem paginação para grandes acervos.
 
 ## Validação
-Sintaxe JavaScript verificada com Node. Teste da interface em Chromium, com backend simulado, incluindo login, criação de universo, personagem, temporada e episódio, compilação de contexto, logout e segunda conta. Não houve teste de autenticação, envio de e-mail, RLS ou gravação contra o servidor real. Faça os testes acima antes de usar informações reais.
+Sintaxe JavaScript verificada com Node; teste em Chromium com Supabase simulado: login, cadastro de universo e personagem, envio de imagem e áudio (dados de teste), vínculo dos metadados, recarga, bloqueio de exclusão, download, remoção e troca de conta. Não testamos decodificação real dos arquivos, rede real, Storage real, RLS no servidor nem recuperação de e-mail. O deploy precisa ser realizado pelo titular do repositório.
