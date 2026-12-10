@@ -4,7 +4,7 @@ const SITE='https://universo-topaz.vercel.app/';
 let client=null, session=null, authReady=false, authMode='login', authError='', authBusy=false, dataBusy=false, writeBusy=false, loadedOwner=null, generation=0, dataError='';
 function blankState(){return {version:1,worlds:[],activity:[],nextWorld:1}}
 state=blankState();
-const tables=['characters','locations','wardrobes','voices','rules','seasons','episodes','scenes','art_directions'];
+const tables=['characters','locations','wardrobes','voices','rules','seasons','episodes','scenes','art_directions','universe_items'];
 function owner(){return session?.user?.id||null}
 function requireOwner(){let id=owner();if(!id||authMode==='recovery'||loadedOwner!==id||dataBusy||dataError)throw Error('Sessão ou dados indisponíveis. Entre novamente ou atualize os dados.');return id}
 function clearData(){clearTimeout(toast.timer);$('#toast').style.display='none';$('#toast').textContent='';generation++;loadedOwner=null;dataBusy=false;dataError='';state=blankState();view='central';wid=null;tab='overview';detail=null;search='';selectedEpisode='';closeModal(true);$('#content').textContent='';}
